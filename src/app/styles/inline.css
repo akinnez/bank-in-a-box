@@ -1,0 +1,13 @@
+@import "./variable.css";
+
+@theme inline {
+  --color-primary: var(--color-primary-main);
+  --color-secondary: var(--color-secondary-main);
+  --color-success: var(--color-success);
+  --color-tertiary: var(--color-tertiary);
+  --color-virtual-card: var(--color-virtual);
+  --color-physical-card: var(--color-physical);
+  --color-button: var(--color-button-main);
+   --color-button-light: var(--color-button-light);
+  --color-error: var(--color-error)
+}

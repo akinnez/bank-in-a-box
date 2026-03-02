@@ -1,0 +1,41 @@
+{
+    "tabs":["Personal Information", "Security", "Support"],
+    "support":[
+  {
+    "label": "Phone Number",
+    "value": "+2348059512195",
+    "icon": "/icons/phone-ring.png",
+    "isHighlight": false
+  },
+  {
+    "label": "Mail us",
+    "value": "support@Codalm.com",
+    "icon": "/icons/chat.png",
+    "isHighlight": false
+  },
+  {
+    "label": "Whatsapp",
+    "value": "+2348059512195",
+    "icon": "/icons/whatsapp.png",
+    "isHighlight": false
+  },
+  {
+    "label": "Twitter",
+    "value": "@Codalmofficial",
+    "icon": "/icons/twitter.png",
+    "isHighlight": false
+  },
+  {
+    "label": "Website",
+    "value": "www.Codalm.com",
+    "icon": "/icons/www.png",
+    "isHighlight": false
+  },
+  {
+    "label": "Live Chat",
+    "value": "Talk to any of our agent here",
+    "icon": "/icons/support.png",
+    "isHighlight": true
+  }
+]
+}

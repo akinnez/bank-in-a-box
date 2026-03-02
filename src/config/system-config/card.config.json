@@ -1,0 +1,64 @@
+{
+    "title": "Cards",
+    "desc": "Pay more with more efficient system that works",
+    "tabList": [
+        {
+            "label": "Virtual",
+            "value": "virtual",
+            "icon": "compare_arrows"
+        },
+        {
+            "label": "Physical",
+            "value": "physical",
+            "icon": "universal_currency_alt"
+        }
+    ],
+    "demoCardDetails": {
+        "imgUrl": "/images/imgContent.png",
+        "label": "Get one Codalm Card Today!",
+        "desc": "Take control of your money and pave your way to a brighter financial future",
+        "cta": {
+            "virtual": "Get a Codalm Virtual Card",
+            "physical": "Get a Codalm Physical Card"
+        }
+    },
+    "virtual": {
+        "creation": {
+            "title": "Codalm Virtual Card",
+            "desc": "Take control of your money and pave your way to a brighter financial future",
+            "naira": {
+                "creationFee": 2000,
+                "cta": "Get Naira Virtual Card",
+                "new_card": {
+                    "title": "New Naira Card",
+                    "desc": "Please provide the required informaton",
+                    "cta": "Start KYC"
+                }
+            },
+            "dollar": {
+                "creationFee": 5,
+                "cta": "Get Dollar Virtual Card",
+                "new_card": {
+                    "title": "New Dollar Card",
+                    "desc": "Please provide the required informaton",
+                    "cta": "Start KYC"
+                }
+            }
+        }
+    },
+    "physical": {
+        "creation": {
+            "title": "Codalm Physical Card",
+            "desc": "Take control of your money and pave your way to a brighter financial future",
+            "naira": {
+                "creationFee": 2000,
+                "cta": "Get Physical Naira Card",
+                "new_card": {
+                    "title": "New Naira Card",
+                    "desc": "Please provide the required informaton",
+                    "cta": "Start KYC"
+                }
+            }
+        }
+    }
+}
