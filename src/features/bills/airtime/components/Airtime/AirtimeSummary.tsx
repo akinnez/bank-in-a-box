@@ -2,6 +2,7 @@ import {
   amountState,
   closeModal,
   openModal,
+  updateAirtimeState,
 } from "@/features/bills/state/bill.state";
 import Summary from "../../../components/Summary";
 import { useSignal } from "nabd";
@@ -11,8 +12,9 @@ import Button from "@/components/Button";
 import { formattedAmount } from "@/lib/currency-formatter";
 import { useModal } from "@/hooks/useModal";
 import dynamic from "next/dynamic";
-import { airtimeStore } from "@/stores/Bills/airtimeDataStore";
+import { airtimeStore } from "@/features/bills/airtime/components/Airtime/airtimeDataStore";
 import { showNotify } from "@/lib/notification";
+import { initialState } from "@/features/bills/state/billInitialState";
 
 const SecureTransactionPin = dynamic(
   () => import("@/modals/transactions/SecureTransactionPin"),
@@ -68,6 +70,7 @@ export default function AirtimeSummary() {
           desc={`The airtime purchase of ${formattedAmount("NGN", amount)} was successful`}
           labels={success.detailsLabel}
           onClose={() => {
+            updateAirtimeState(initialState)
             close();
             closeModal();
           }}

@@ -1,5 +1,4 @@
 import { Dispatch, SetStateAction, useState } from "react";
-import BalanceCard from "../BalanceCard";
 import CustomForm from "@/components/CustomForm";
 import Button from "@/components/Button";
 import CustomInput from "@/components/CustomInput";
@@ -8,8 +7,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { phoneSchema } from "@/schema/loginSchema";
 import { useSignal } from "nabd";
-import { airtimeProvider } from "@/stores/Bills/airtimeDataStore";
+import { airtimeProvider } from "@/features/bills/airtime/components/Airtime/airtimeDataStore";
 import NetworkProviderCard from "@/features/bills/components/NetworkProviderCard";
+import BalanceCard from "@/features/bills/components/BalanceCard";
 
 export default function AirtimeComponent({ airtime, setCurrentTab }: { airtime: any,setCurrentTab:Dispatch<SetStateAction<string>> }) {
   const [tab, setTab] = useState(0);

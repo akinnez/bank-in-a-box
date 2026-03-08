@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { amountSchema } from "@/schema/loginSchema";
 import SenderReceiverCard from "../../components/SenderReceiverCard";
-import { selectedProvider } from "@/stores/Bills/dataStore";
+import { selectedProvider } from "@/features/bills/data/components/dataStore";
 import { data } from "@/config/system-config/bills";
 
 export default function DataAmountComponent({

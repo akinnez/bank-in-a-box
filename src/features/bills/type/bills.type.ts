@@ -12,10 +12,12 @@ export interface BillState {
     |"flight"
     |"codalmCard"
     | "redeemGift"
-    |"summary"
+    |"summary" 
+    | "sendMoney"
 }
 
 export type PaymentSourceType =  'MAIN' | 'REFERRAL_BONUS' | 'CASHBACK_BONUS'
+
 export interface AmountState extends Airtime {
   billerProductName: string; 
   icon?: string;

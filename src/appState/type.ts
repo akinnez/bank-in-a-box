@@ -1,3 +1,3 @@
 export interface appModalState {
-  activeModal?: undefined | "BVN/NIN" | "EMAIL" | "ACCOUNTDETAILS";
+  activeModal?: undefined | "BVN/NIN" | "EMAIL" | "ACCOUNTDETAILS" |"TRANSFER";
 }

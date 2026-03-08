@@ -2,8 +2,9 @@
 import { useSignal } from "nabd";
 import dynamic from "next/dynamic";
 import { billState, closeModal } from "../state/bill.state";
-import { airtime, data as dataFile } from "@/config/system-config/bills";
+import { airtime, bettings, cableTv, data as dataFile, electricity } from "@/config/system-config/bills";
 import SummaryModals from "./summary";
+import { useState } from "react";
 
 const OnboardingModal = dynamic(
   () => import("@/components/Modal/OnboardingModal"),
@@ -17,25 +18,39 @@ const Data = dynamic(
   () => import("@/features/bills/data/components"),
   { ssr: true },
 );
+const Electricity = dynamic(
+  () => import("@/features/bills/electricity"),
+  { ssr: true },
+);
+const CableTV = dynamic(
+  () => import("@/features/bills/cabletv"),
+  { ssr: true },
+);
+const Bettings = dynamic(
+  () => import("@/features/bills/bettings"),
+  { ssr: true },
+);
 const TransferModal = dynamic(
   () => import("@/features/dashboard/components/TransferModal"),
   { ssr: true },
 );
-const AddBvnModal = dynamic(
-  () => import("@/features/dashboard/components/BVNVerification"),
+const SendMoney = dynamic(
+  () => import("@/features/transfer"),
   { ssr: true },
 );
 
 export const BillsModal = () => {
   const { activeModal } = useSignal(billState);
+  const [transferTab, setTransferTab] = useState(null)
         const {desc, title,...data} = airtime;
         const {desc:description, title:label} = dataFile
+        
 
   return (
     <>
       {activeModal == "airtime" && 
        (
-             <OnboardingModal
+          <OnboardingModal
           isOpen={activeModal == "airtime"}
           onClose={closeModal}
           size="md"
@@ -64,9 +79,10 @@ export const BillsModal = () => {
           isOpen={activeModal == "electricity"}
           onClose={closeModal}
           size="md"
-          title="Transfer"
+          title={electricity.title}
+          description={electricity.desc}
         >
-          <TransferModal />
+          <Electricity />
         </OnboardingModal>
       )}
       {activeModal == "cableTv" && (
@@ -74,9 +90,10 @@ export const BillsModal = () => {
           isOpen={activeModal == "cableTv"}
           onClose={closeModal}
           size="md"
-          title="Transfer"
+          title={cableTv.title}
+          description={cableTv.desc}
         >
-          <TransferModal />
+          <CableTV />
         </OnboardingModal>
       )}
       {activeModal == "betting" && (
@@ -84,9 +101,10 @@ export const BillsModal = () => {
           isOpen={activeModal == "betting"}
           onClose={closeModal}
           size="md"
-          title="Transfer"
+          title={bettings.title}
+          description={bettings.desc}
         >
-          <TransferModal />
+          <Bettings />
         </OnboardingModal>
       )}
       {activeModal == "gift" && (
@@ -148,6 +166,27 @@ export const BillsModal = () => {
           title="Transfer"
         >
           <TransferModal />
+        </OnboardingModal>
+      )}
+          {activeModal == "codalmCard" && (
+        <OnboardingModal
+          isOpen={activeModal == "codalmCard"}
+          onClose={closeModal}
+          size="md"
+          title="Transfer"
+        >
+          <TransferModal />
+        </OnboardingModal>
+      )}
+          {activeModal == "sendMoney" && (
+        <OnboardingModal
+          isOpen={activeModal == "sendMoney"}
+          onClose={closeModal}
+          size="md"
+          title={!transferTab ? `Send Money` : `Send ${transferTab}`}
+          description="Send money to any account as desired"
+        >
+          <SendMoney setTransferTab={setTransferTab} />
         </OnboardingModal>
       )}
           {activeModal == "summary" && (

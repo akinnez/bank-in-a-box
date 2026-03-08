@@ -5,6 +5,28 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+/**
+ * Debounces a function call, ensuring it only runs after a specified delay without being called again.
+ *
+ * @param func The function to debounce.
+ * @param wait The delay in milliseconds.
+ * @returns A new, debounced function.
+ */
+export function debounce<T extends (...args: any[]) => any>(func: T, wait: number): (...args: Parameters<T>) => void {
+  let timeout: NodeJS.Timeout | number; // Use NodeJS.Timeout for Node environments or 'number' for browser environments
+
+  return function executedFunction(...args: Parameters<T>): void {
+    const later = (): void => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+
+    clearTimeout(timeout);
+    // Set a new timer
+    timeout = setTimeout(later, wait);
+  };
+}
+
 
 /** Format an ISO date string to readable date */
 export function formatDate(dateStr: string): string {

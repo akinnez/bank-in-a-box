@@ -3,7 +3,7 @@ import Card from "@/components/Card";
 import { formattedAmount } from "@/lib/currency-formatter";
 import SuccessComponentModal from "@/modals/SuccessComponentModal";
 import clsx from "clsx";
-import { Share2 } from "lucide-react";
+import { Printer, Save, Share2 } from "lucide-react";
 
 export default function Success({
   labels,
@@ -12,6 +12,8 @@ export default function Success({
   desc,
   title,
   onClose,
+  addBeneficiary,
+  handleBeneficiary,
   handleReceipt
 }: {
   data: any;
@@ -20,6 +22,8 @@ export default function Success({
   title: string;
   cta: string;
   handleReceipt?:any;
+  handleBeneficiary?:any;
+  addBeneficiary?:boolean
   onClose: () => void;
 }) {
   return (
@@ -54,9 +58,20 @@ export default function Success({
           ))}
         </div>
 
-        <Button icon={<Share2 size={16} />} className="text-xs! my-5" onClick={handleReceipt}>
+
+<div className={`${addBeneficiary ? "grid grid-cols-2" : ""} gap-5 pt-7 my-5`}>
+         
+            <Button icon={<Share2 size={16} />} className="text-xs! w-full" onClick={handleReceipt}>
           Download Receipt
         </Button>
+
+           {addBeneficiary && (
+          <Button icon={<Printer size={16} />} className="text-xs! w-full bg-transparent! border border-success/50! text-tertiary!" onClick={handleBeneficiary}>
+          Save as Beneficiary
+        </Button>
+         )}
+        </div>
+        
       </Card>
     </SuccessComponentModal>
   );

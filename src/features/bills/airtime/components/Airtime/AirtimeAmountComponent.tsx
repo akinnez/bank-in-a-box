@@ -1,4 +1,3 @@
-import { useState } from "react";
 import CustomForm from "@/components/CustomForm";
 import Button from "@/components/Button";
 import CustomInput from "@/components/CustomInput";
@@ -8,33 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { amountSchema } from "@/schema/loginSchema";
 import SenderReceiverCard from "@/features/bills/components/SenderReceiverCard";
+import AmountList from "@/features/bills/components/AmountList";
 
-const amountList: Option[] = [
-  {
-    label: "N100",
-    value: "100",
-  },
-  {
-    label: "N200",
-    value: "200",
-  },
-  {
-    label: "N500",
-    value: "500",
-  },
-  {
-    label: "N1,000",
-    value: "1000",
-  },
-  {
-    label: "N2,000",
-    value: "2000",
-  },
-  {
-    label: "N3,000",
-    value: "3000",
-  },
-];
 
 export default function AirtimeAmountComponent({
   airtime,
@@ -44,7 +18,6 @@ export default function AirtimeAmountComponent({
   setCurrentTab: any;
 }) {
   const {vtuNumber, billerProductName} = amountState.peek()
-  const [amount, setAmount] = useState("");
 
   const form = useForm<{ amount: string }>({
     resolver: zodResolver(amountSchema),
@@ -81,24 +54,7 @@ export default function AirtimeAmountComponent({
           error={errors.amount?.message}
         />
 
-        <div className="grid grid-cols-3 gap-5 my-5">
-          {amountList.map((e) => (
-            <div
-              key={e.value}
-              onClick={() => {
-                setAmount(e.value);
-                setValue("amount", e.value, { shouldValidate: true });
-              }}
-              className={`border rounded-md px-2 py-3 text-sm text-center ${
-                selectedAmount == e.value
-                  ? "border-button bg-[#FFF3D4]! text-secondary"
-                  : "border-gray-400 text-gray-900"
-              }`}
-            >
-              {e.label}
-            </div>
-          ))}
-        </div>
+        <AmountList setValue={setValue} selectedAmount={selectedAmount} />
 
         <div
           className={`${

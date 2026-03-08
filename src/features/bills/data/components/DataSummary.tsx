@@ -10,9 +10,9 @@ import Button from "@/components/Button";
 import { formattedAmount } from "@/lib/currency-formatter";
 import { useModal } from "@/hooks/useModal";
 import dynamic from "next/dynamic";
-import { airtimeStore } from "@/stores/Bills/airtimeDataStore";
+import { airtimeStore } from "@/features/bills/airtime/components/Airtime/airtimeDataStore";
 import { showNotify } from "@/lib/notification";
-import { dataStore, selectedProvider } from "@/stores/Bills/dataStore";
+import { dataStore, selectedProvider } from "@/features/bills/data/components/dataStore";
 import { Data } from "@/types/bills/airtimeData";
 
 const SecureTransactionPin = dynamic(

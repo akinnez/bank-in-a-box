@@ -1,5 +1,4 @@
 import { Lock } from "lucide-react";
-import Image from "next/image";
 import TransactionPin from "./TransactionPin";
 
 export default function SecureTransactionPin({handleSubmit}:{handleSubmit:(val:any)=>void}) {

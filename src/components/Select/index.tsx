@@ -21,7 +21,7 @@ export type CustomSelectProps = {
   label: string;
   options: Option[];
   placeholder?: string;
-  value?: string | undefined; // Controlled value
+  value?: string | undefined |any; // Controlled value
   onChange: (value: string) => void;
   // Custom classes for styling different parts
   header?: string;
@@ -299,7 +299,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           ${buttonClass}
         `}
       >
-        {loading && <span className="truncate flex-1">Fetching Data ...</span>}
+        {loading && <span className="truncate flex-1 text-xs font-medium">Fetching Data ...</span>}
         <span className="truncate flex-1">{currentLabelDisplay}</span>
 
         {/* Clear Button (Optional) */}
@@ -356,7 +356,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
 
                 return (
                   <li
-                    key={opt.value}
+                    key={index || opt.value}
                     id={`${id}-option-${index}`}
                     role="option"
                     aria-selected={isSelected}

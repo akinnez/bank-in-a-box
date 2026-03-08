@@ -13,15 +13,21 @@ type PinFormValues = {
   pin: string;
 };
 
-const PinSchema = z.object({
-  pin: z.string().regex(/^\d{4}$/, "PIN must be exactly 4 digits."), // Enforce 4 digits
-});
-
 export default function TransactionPin({
+  arrayLength = 4,
   onSubmit,
 }: {
+  arrayLength?: number;
   onSubmit: (data: any) => void;
 }) {
+  const PinSchema = z.object({
+    pin: z
+      .string()
+      .min(1, { message: "Code is required" })
+      .max(arrayLength, { message: `Code must be ${arrayLength} numbers` })
+      .regex(/^[0-9]+$/, { message: "Code must contain only numbers" }), // Enforce 4 digits
+  });
+
   const {
     handleSubmit,
     setValue,
@@ -39,12 +45,12 @@ export default function TransactionPin({
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 ">
         <div className="w-full px-5">
           <InputOTP
-            maxLength={4}
+            maxLength={arrayLength}
             value={pin}
             onChange={(val) => setValue("pin", val, { shouldValidate: true })}
           >
             <InputOTPGroup className="!flex !gap-7 w-full">
-              {[0, 1, 2, 3].map((i) => (
+              {[...Array(arrayLength)].map((e, i) => (
                 <InputOTPSlot
                   key={i}
                   index={i}

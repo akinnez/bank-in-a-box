@@ -13,7 +13,7 @@ import {
   dataBundle,
   dataProvider,
   setNetworkData,
-} from "@/stores/Bills/dataStore";
+} from "@/features/bills/data/components/dataStore";
 import { data } from "@/config/system-config/bills";
 import DataPlans from "./DataPlans";
 import LoadingOverlay from "./LoadingOverlays";
