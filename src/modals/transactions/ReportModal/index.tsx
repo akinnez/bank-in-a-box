@@ -1,14 +1,10 @@
 "use client";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
-import PageLayout from "@/components/PageLayout";
-import { CardPageLayout } from "@/components/PageLayout/CardPageLayout";
-import { CustomSelect } from "@/components/Select";
 import UploadComponent from "@/components/upload-zone";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useModal } from "@/hooks/useModal";
-import QuerySuccess from "@/modals/transactions/QuerySuccess";
 import SuccessComponentModal from "@/modals/SuccessComponentModal";
 
 const options: Option[] = [
@@ -62,7 +58,7 @@ function ReportTransaction({ closeModal }: { closeModal: any }) {
           />
 
           <div>
-            <UploadComponent flex_row className="!min-h-[10px] !py-6">
+            <UploadComponent onToggleLoading={()=>{}} onUploadSuccess={()=>{}} flex_row className="!min-h-[10px] !py-6">
               <div className="flex gap-x-1">
                 <h3 className="text-[#0361AE] text-xs font-bold">
                   Upload your receipt

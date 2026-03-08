@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAppNavigation } from "@/hooks/use-app-navigation";
-import { useSessionStorage } from "@/hooks/use-session-storage";
 import { showNotify } from "@/lib/notification";
 import BackButton from "@/components/BackButton";
 import { ChevronRight, Users } from "lucide-react";

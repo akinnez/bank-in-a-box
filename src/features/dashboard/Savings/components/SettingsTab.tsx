@@ -2,7 +2,6 @@
 
 import React from "react";
 import { Bell, RefreshCw, Lock, ChevronRight } from "lucide-react";
-import { openModal } from "@/signals";
 
 interface SettingsTabProps {
   onOpenSettings: () => void;
